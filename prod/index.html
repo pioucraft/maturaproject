@@ -94,6 +94,59 @@
                     }
                     finalCells.push(row);
                 }
+                // Center image
+
+                let centerOfMassX = 0;
+                let centerOfMassY = 0;
+                let totalMass = 0;
+                for(let i = 0; i < 28; i++) {
+                    for(let j = 0; j < 28; j++) {
+                        let mass = finalCells[i][j];
+                        centerOfMassX += j * mass;
+                        centerOfMassY += i * mass;
+                        totalMass += mass;
+                    }
+                }
+                if(totalMass > 0) {
+                    centerOfMassX /= totalMass;
+                    centerOfMassY /= totalMass;
+                    let shiftX = Math.round(27/2 - centerOfMassX);
+                    let shiftY = Math.round(27/2 - centerOfMassY);
+                    let trueFinalCells = [];
+                    for(let i = 0; i < 28; i++) {
+                        let row = [];
+                        for(let j = 0; j < 28; j++) {
+                            let newI = i - shiftY;
+                            let newJ = j - shiftX;
+                            if(newI >= 0 && newI < 28 && newJ >= 0 && newJ < 28) {
+                                row.push(finalCells[newI][newJ]);
+                            } else {
+                                row.push(0);
+                            }
+                        }
+                        trueFinalCells.push(row);
+                    }
+                    finalCells = trueFinalCells;
+                }
+                console.log("Center of mass:", centerOfMassX, centerOfMassY);
+                let newCenterOfMassX = 0;
+                let newCenterOfMassY = 0;
+                let newTotalMass = 0;
+                for(let i = 0; i < 28; i++) {
+                    for(let j = 0; j < 28; j++) {
+                        let mass = finalCells[i][j];
+                        newCenterOfMassX += j * mass;
+                        newCenterOfMassY += i * mass;
+                        newTotalMass += mass;
+                    }
+                }
+                if(newTotalMass > 0) {
+                    newCenterOfMassX /= newTotalMass;
+                    newCenterOfMassY /= newTotalMass;
+                }
+                console.log("New center of mass:", newCenterOfMassX, newCenterOfMassY);
+
+                // End centering image
                 console.log(finalCells);
 
                 let body = "";
