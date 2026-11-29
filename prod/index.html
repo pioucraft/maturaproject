@@ -2,7 +2,13 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Document</title>
+        <style>
+            #canvas { width: min(calc(100vw - 16px), 756px, calc(100vh - 160px)); aspect-ratio: 1; touch-action: none; border: 1px solid gray; }
+            #canvas .row { height: calc(100% / 84); }
+            #canvas .cell { box-sizing: border-box; flex: 1; min-width: 0; height: 100% !important; border: 0 !important; }
+        </style>
     </head>
     <body>
         <div id="canvas"></div>
@@ -24,7 +30,7 @@
                     row.appendChild(cell);
                     cell.style.width = '7px';
                     cell.style.height = '7px';
-                    cell.style.border = '1px solid gray';
+                    cell.style.border = '0';
                     cell.style.backgroundColor = 'white';
                     cell.id = `cell-${i}-${j}`;
                     cells[i].push(0);
@@ -32,7 +38,7 @@
                 canvasElement.appendChild(row);
             }
 
-            var mouseDown = false;
+            var pointerDown = false;
 
             function addCell(cell) {
                 let id = cell.id.split('-');
@@ -55,24 +61,22 @@
                 }
             }
 
-            window.addEventListener("mousedown", function() {
-                mouseDown = true;
-                if(event.target.classList.contains('cell')) {
-                    addCell(event.target);
-                }
+            window.addEventListener("pointerdown", function(event) {
+                pointerDown = true;
+                if(event.target.classList.contains('cell')) addCell(event.target);
             });
 
-            window.addEventListener("mouseup", function() {
-                mouseDown = false;
+            window.addEventListener("pointerup", function() {
+                pointerDown = false;
             });
 
-            window.addEventListener("mousemove", function(event) {
-                if(mouseDown) {
-                    let target = event.target;
-                    if(target.classList.contains('cell')) {
-                        addCell(target);
-                    }
-                }
+            window.addEventListener("pointercancel", function() {
+                pointerDown = false;
+            });
+
+            window.addEventListener("pointermove", function(event) {
+                let target = document.elementFromPoint(event.clientX, event.clientY);
+                if(pointerDown && target && target.classList.contains('cell')) addCell(target);
             });
 
             async function predict() {
@@ -118,7 +122,7 @@
                         maxIndex = i;
                     }
                 }
-                resultsDiv.innerHTML = `Predicted digit: ${maxIndex}`;
+                resultsDiv.innerHTML = `Predicted digit: ${maxIndex}<br>` + result.map((value, digit) => `Digit ${digit}: ${parseFloat(value)}<br>`).join('');
             }
         </script>
     </body>
