@@ -45,22 +45,17 @@
                 let i = parseInt(id[1]);
                 let j = parseInt(id[2]);
 
-                let thickness = 3;
+                let thickness = 2;
                 for(let x = -thickness; x <= thickness; x++) {
                     for(let y = -thickness; y <= thickness; y++) {
                         let newI = i + x;
                         let newJ = j + y;
                         if(newI >= 0 && newI < 28*3 && newJ >= 0 && newJ < 28*3 && (Math.abs(x) + Math.abs(y)) <= thickness * 1.5) {
-                            /*
                             let value = 255 - (Math.abs(x) + Math.abs(y)) * (255 / (thickness * 4));
                             let cellElement = document.getElementById(`cell-${newI}-${newJ}`);
                             cells[newI][newJ] = Math.max(cells[newI][newJ], value);
                             cellElement.style.backgroundColor = "black";
                             cellElement.style.opacity = cells[newI][newJ] / 255;
-                            */
-                            let cellElement = document.getElementById(`cell-${newI}-${newJ}`);
-                            cells[newI][newJ] = 255;
-                            cellElement.style.backgroundColor = "black";
                         }
                     }
                 }
