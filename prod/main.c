@@ -99,6 +99,7 @@ char* web(char* method, char* path, char* version, char** headers, int headers_c
             part = strtok_multi(NULL, ",");
         }
         call_nn(&nn, input_data);
+        free(input_data);
 
         char* output = malloc(1000 * sizeof(char));
         output[0] = '\0';
@@ -112,6 +113,7 @@ char* web(char* method, char* path, char* version, char** headers, int headers_c
             }
         }
         char* toReturn = response("200 OK", NULL, 0, output);
+        free(output);
         return toReturn;
     }
 
